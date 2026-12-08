@@ -22,7 +22,7 @@ const render = {
       <h1 class="name">${C.groom}</h1>
       <img class="and" src="assets/and.svg" alt="and" width="28" height="14">
       <h1 class="name">${C.bride}</h1>
-      <img class="photo" src="${C.photo}" alt="" width="768" height="1067">
+      <img class="photo" src="${C.photo}" alt="" width="1000" height="1389">
       ${render.location()}
       <div class="lines"><p>${C.date}</p></div>
       <button class="lang" id="lang">${C.ui.lang}</button>
@@ -31,7 +31,6 @@ const render = {
   location: () => `
     <section class="location">
       <h2>${C.venue.name}</h2>
-      <p class="addr">${br(C.venue.address)} ${copyBtn(C.venue.address.replace(/\n/g, ' '))}</p>
     </section>`,
 
   greeting: () => `
@@ -42,7 +41,7 @@ const render = {
   gallery: () => `
     <section class="photos">
       <div class="gallery">
-        ${C.gallery.map((src, i) => `<img src="${src}" alt="" loading="lazy" width="640" height="800">`).join('')}
+        ${C.gallery.map((src, i) => `<img src="${src}" alt="" loading="lazy" width="1080" height="1350">`).join('')}
       </div>
       <div class="dots">${C.gallery.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
     </section>`,
@@ -50,6 +49,7 @@ const render = {
   directions: () => `
     <details class="directions" open>
       <summary>${C.directions.title}</summary>
+      <div class="item"><h3>${C.ui.address}</h3><p class="addr">${br(C.venue.address)} ${copyBtn(C.venue.address.replace(/\n/g, ' '))}</p></div>
       ${C.directions.items.map(i => `<div class="item"><h3>${i.title}</h3><p>${br(i.body)}</p></div>`).join('')}
     </details>`,
 

@@ -5,7 +5,7 @@
 window.CONTENT = {
   ko: {
     // 화면에 나오는 섹션 순서. 순서를 바꾸거나 항목을 지우면 그대로 반영됩니다.
-    // 예식장은 커버 안에, 계좌는 마음 전하실 곳(closing) 안에 들어가 있어 여기엔 없습니다.
+    // 예식장 이름은 커버 안, 주소는 오시는 길(directions) 첫 항목, 계좌는 마음 전하실 곳(closing) 안에 들어가 있어 여기엔 없습니다.
     sections: ['cover', 'greeting', 'gallery', 'directions', 'closing'],
 
     // 커버
@@ -13,7 +13,7 @@ window.CONTENT = {
     bride: '최혜진',
     date: '2027.03.01 AM 11:30',
 
-    // 예식장. 주소의 \n 은 화면 줄바꿈 위치 (복사할 땐 한 줄로 붙음)
+    // 예식장. 이름은 커버, 주소는 오시는 길 첫 항목에 나옴. 주소의 \n 은 화면 줄바꿈 위치 (복사할 땐 한 줄로 붙음)
     venue: {
       name: '메종 디탈리',
       address: '경기 성남시 수정구 설개로 39',
@@ -56,7 +56,7 @@ window.CONTENT = {
     share: { title: '황현 ♥ 최혜진 결혼합니다', text: '2027년 3월 1일 오전 11시 30분, 메종 디탈리' },
 
     // 버튼·알림 문구. lang = 언어 전환 버튼에 보이는 글자
-    ui: { lang: 'EN', copy: '복사', copied: '복사되었습니다', linkCopied: '링크가 복사되었습니다', copyFailed: '복사에 실패했습니다', share: '공유하기' },
+    ui: { address: '주소', lang: 'EN', copy: '복사', copied: '복사되었습니다', linkCopied: '링크가 복사되었습니다', copyFailed: '복사에 실패했습니다', share: '공유하기' },
   },
 
   en: {
@@ -86,6 +86,6 @@ window.CONTENT = {
       { title: 'Bride', list: [{ name: 'Haejin Choi', bank: 'Hana Bank', number: '288 890529 97507' }] },
     ],
     share: { title: 'Hyeon Hwang ♥ Haejin Choi are getting married', text: 'March 1, 2027, 11:30 AM at Maison Ditalie' },
-    ui: { lang: 'KO', copy: 'Copy', copied: 'Copied', linkCopied: 'Link copied', copyFailed: 'Copy failed', share: 'Share' },
+    ui: { address: 'Address', lang: 'KO', copy: 'Copy', copied: 'Copied', linkCopied: 'Link copied', copyFailed: 'Copy failed', share: 'Share' },
   },
 };
