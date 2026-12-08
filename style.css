@@ -55,8 +55,8 @@ html[lang=en] .cover { --fit: calc(var(--pfit) * .8); } /* 영어 주소가 2줄
 
 /* 커버 사진 (한 장) */
 .cover .photo {
-  display: block; height: auto; aspect-ratio: 3 / 4; object-fit: cover; /* 3:4라 폭은 4:5일 때의 15/16 → 높이는 그대로 */
-  width: min(calc(var(--photo-w) * .9375), calc(var(--pfit) * .581), calc(100% - 2 * var(--cover-x)));
+  display: block; height: auto; aspect-ratio: 768 / 1067; object-fit: cover; /* 세로로 긴 사진이라 폭은 4:5일 때의 90% → 높이는 그대로 */
+  width: min(calc(var(--photo-w) * .9), calc(var(--pfit) * .558), calc(100% - 2 * var(--cover-x)));
   margin: min(var(--gallery-mt), calc(var(--fit) * .03)) 0 min(23px, calc(var(--fit) * .026)) var(--cover-x);
 }
 
