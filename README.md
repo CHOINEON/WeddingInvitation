@@ -10,13 +10,15 @@
 ## 섹션 순서·여백
 - 순서: `content.js`의 `sections` 배열 순서를 바꾸거나 항목을 지웁니다.
   (예식장은 커버 안, 계좌는 `closing` 안에 들어 있습니다.)
-- 여백: `style.css` 맨 위 변수 (`--cover-py`, `--location-py`, `--greeting-py`, `--gallery-mt` 등) 숫자만 바꿉니다.
+- 여백: `style.css` 맨 위 변수 (`--photo-w`, `--cover-py`, `--location-py`, `--greeting-py` 등) 숫자만 바꿉니다. 커버는 첫 화면에 다 들어오도록 화면 높이에 맞춰 자동으로 줄어듭니다.
 
 ## 미리보기
 ```
 npx http-server -p 8080 -c-1
 ```
 http://localhost:8080 (영어: `?lang=en`)
+
+배포 주소: https://choineon.github.io/WeddingInvitation/ (QR: `qr/`, git에는 안 올라감)
 
 ## 배포 (GitHub Pages)
 ```
