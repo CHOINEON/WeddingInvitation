@@ -32,7 +32,7 @@ window.CONTENT = {
 
     // 오시는 길: 항목을 추가/삭제하면 그대로 반영
     directions: {
-      title: '오시는 길 안내',
+      title: '오시는 길',
       items: [
         { title: '셔틀버스', body: '예식 1시간 전부터 약 10 ~ 15분 간격으로\n수서역 6번 출구 앞에서 운행합니다.\n낮 12시 이후에는 예식장에서 귀가 셔틀로 운행합니다.' },
         { title: '버스 이용 시', body: '성남 농협 영종 종합 지원센터 정류장 하차, 도보 5분 소요\n9800, 9400, 9408' },
@@ -48,8 +48,8 @@ window.CONTENT = {
 
     // 계좌: 그룹·계좌를 추가/삭제하면 그대로 반영 (번호를 바꾸면 en 쪽도 같이 바꾸세요)
     accounts: [
-      { title: '신랑측', list: [{ role: '신랑', name: '황현', bank: '국민은행', number: '60640204108913' }] },
-      { title: '신부측', list: [{ role: '신부', name: '최혜진', bank: '하나은행', number: '288 890529 97507' }] },
+      { title: '신랑측', list: [{ name: '황현', bank: '국민은행', number: '60640204108913' }] },
+      { title: '신부측', list: [{ name: '최혜진', bank: '하나은행', number: '288 890529 97507' }] },
     ],
 
     // 공유하기 버튼
@@ -82,8 +82,8 @@ window.CONTENT = {
       body: 'Thank you sincerely for sending your love.\nAs you have blessed us, we will cherish each other.',
     },
     accounts: [
-      { title: 'Groom', list: [{ role: 'Groom', name: 'Hyeon Hwang', bank: 'KB Kookmin Bank', number: '60640204108913' }] },
-      { title: 'Bride', list: [{ role: 'Bride', name: 'Haejin Choi', bank: 'Hana Bank', number: '288 890529 97507' }] },
+      { title: 'Groom', list: [{ name: 'Hyeon Hwang', bank: 'KB Kookmin Bank', number: '60640204108913' }] },
+      { title: 'Bride', list: [{ name: 'Haejin Choi', bank: 'Hana Bank', number: '288 890529 97507' }] },
     ],
     share: { title: 'Hyeon Hwang ♥ Haejin Choi are getting married', text: 'March 1, 2027, 11:30 AM at Maison Ditalie' },
     ui: { lang: 'KO', copy: 'Copy', copied: 'Copied', linkCopied: 'Link copied', copyFailed: 'Copy failed', share: 'Share' },

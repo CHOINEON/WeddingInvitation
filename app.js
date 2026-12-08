@@ -11,7 +11,7 @@ const accounts = () => C.accounts.map(g => `
     <h2>${g.title}</h2>
     ${g.list.map(a => `
       <div class="acc">
-        <p class="who">${a.role}<b>${a.name}</b></p>
+        <p class="who"><b>${a.name}</b></p>
         <p class="num">${a.bank} ${a.number} ${copyBtn(a.number)}</p>
       </div>`).join('')}
   </section>`).join('');

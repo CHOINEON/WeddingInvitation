@@ -80,6 +80,7 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; width: 7px; height: 7px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin-top: -4px; }
 details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+details + details > summary { border-top: 1px solid rgba(100,9,7,.35); } /* 둘 다 접혔을 때 두 바 사이 얇은 구분선 */
 
 /* 오시는 길 */
 .directions[open] { padding-bottom: var(--directions-py); }
@@ -96,7 +97,7 @@ details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 .account h2 { padding: var(--account-py) 40px 0; }
 .acc { padding: calc(var(--account-py) / 2) 40px; }
 .acc .who { margin-bottom: 8px; font-size: 14px; }
-.acc .who b { margin-left: 6px; font-weight: 500; }
+.acc .who b { font-weight: 500; }
 .acc .num { display: flex; align-items: center; height: 32px; padding: 0 8px 0 12px; background: var(--field); font-size: 14px; }
 .copy { display: inline-flex; padding: 4px; vertical-align: middle; }
 .acc .copy { margin-left: auto; }
