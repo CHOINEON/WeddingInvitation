@@ -1,0 +1,118 @@
+/* 색·폰트·섹션별 위아래 여백. 여기 숫자만 바꾸면 됩니다. */
+:root {
+  --bg: #640907;
+  --sky: #6dc6ed;
+  --cream: #f4ede0;
+  --field: #570806;
+  --hint: #bebebe;
+  --serif: 'Nanum Myeongjo', serif;
+  --sans: 'Pretendard Variable', Pretendard, sans-serif;
+
+  --cover-x: 19px;   /* 커버 안 이름·사진·예식장 왼쪽 시작선 */
+  /* 커버: 첫 화면 높이에 맞춰 사진·여백이 같은 비율로 줄어듦. 아래 값은 큰 화면에서의 최대값 */
+  --cover-py: 87px;
+  --gallery-mt: 48px;  /* 이름 ~ 사진 */
+  --photo-w: 337px;    /* 사진 폭 (4:5) */
+  --location-py: 60px; /* 사진 ~ 예식장, 주소 ~ 날짜 줄 */
+  --greeting-py: 80px;
+  --directions-py: 16px;
+  --account-py: 20px;
+  --share-py: 50px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; background: #3a0504; }
+body { color: var(--sky); font-family: var(--sans); word-break: keep-all; }
+main { max-width: 430px; margin: 0 auto; background: var(--bg); min-height: 100vh; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-weight: 700; }
+h2 { font: 700 17px/1.5 var(--serif); letter-spacing: 3.4px; }
+
+/* 커버 */
+.cover {
+  --pfit: calc(100svh - 264px); /* 264 = 이름·글자 등 줄지 않는 높이. 사진 크기 기준 */
+  --fit: var(--pfit);           /* 여백 기준 */
+  position: relative; padding: min(var(--cover-py), calc(var(--fit) * .098)) 0 max(60px, min(var(--cover-py), calc(var(--fit) * .098)));
+  background: url(assets/cover-grunge.jpg) center / cover;
+}
+html[lang=en] .cover { --fit: calc(var(--pfit) * .8); } /* 영어 주소가 2줄이라 사진은 그대로, 여백만 80% */
+.cover .name { margin-left: var(--cover-x); font: 700 40px/1.4 var(--serif); letter-spacing: 2px; }
+.cover .and { display: block; margin: 7px 0 16px var(--cover-x); }
+.cover .lines { margin: 0 12.5px; border-top: 1px solid; }
+.cover .lines > p { height: 32px; line-height: 31px; padding-left: 6.5px; border-bottom: 1px solid; font: 700 13px/31px var(--serif); letter-spacing: 1.6px; }
+
+/* 예식장 */
+.location { --py: min(var(--location-py), calc(var(--fit) * .067)); padding: var(--py) var(--cover-x) var(--py) 0; margin-left: var(--cover-x); }
+.location h2 { margin-bottom: 15px; }
+.location .addr { font: 14px/1.6 var(--serif); letter-spacing: .13px; }
+
+/* 인사말 */
+.greeting, .closing > p { padding: var(--greeting-py) 55px var(--greeting-py) 41px; }
+.greeting p, .closing > p { text-align: right; font: 14px/2.15 var(--serif); }
+
+/* 커버 사진: 한 번에 한 장, 가로로 넘김 + 아래 점 */
+.photos {
+  width: min(var(--photo-w), calc(var(--pfit) * .472), calc(100% - 2 * var(--cover-x)));
+  margin: min(var(--gallery-mt), calc(var(--fit) * .054)) 0 min(23px, calc(var(--fit) * .026)) var(--cover-x);
+}
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); opacity: .35; transition: opacity .2s; }
+.dots i.on { opacity: 1; }
+.gallery {
+  display: flex; overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* 하늘색 접기 헤더: 오시는 길, 마음 전하실 곳 */
+summary {
+  display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 30px 0 32px;
+  background: var(--sky); color: var(--bg); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .56px;
+  list-style: none; cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; width: 7px; height: 7px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin-top: -4px; }
+details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+
+/* 오시는 길 */
+.directions[open] { padding-bottom: var(--directions-py); }
+.directions .item { margin: 0 33px; padding: var(--directions-py) 0; border-bottom: 1px dashed rgba(244,237,224,.6); }
+.directions .item:last-child { border: 0; }
+.directions h3 { margin-bottom: 14px; font-size: 15px; font-weight: 500; }
+.directions p { font-size: 13px; line-height: 1.5; }
+
+/* 마음 전하실 곳 */
+.closing { margin-bottom: 10px; }
+.closing > p { padding-left: 20px; padding-right: 20px; } /* 문구가 2줄에 들어가도록 좌우만 좁힘 */
+
+/* 계좌 */
+.account h2 { padding: var(--account-py) 40px 0; }
+.acc { padding: calc(var(--account-py) / 2) 40px; }
+.acc .who { margin-bottom: 8px; font-size: 14px; }
+.acc .who b { margin-left: 6px; font-weight: 500; }
+.acc .num { display: flex; align-items: center; height: 32px; padding: 0 8px 0 12px; background: var(--field); font-size: 14px; }
+.copy { display: inline-flex; padding: 4px; vertical-align: middle; }
+.acc .copy { margin-left: auto; }
+
+/* 공유하기 */
+.share {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 auto;
+  padding: var(--share-py) 0 calc(var(--share-py) + env(safe-area-inset-bottom)); color: var(--hint); font-size: 13px;
+}
+.share span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #f5f5f7; color: #555; }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(40px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  padding: 10px 18px; border-radius: 20px; background: rgba(0,0,0,.75); color: #fff; font-size: 13px;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+#toast.on { opacity: 1; }
+
+/* 언어 전환: 커버 우측 하단 반투명 버튼 */
+.lang {
+  position: absolute; right: 16px; bottom: 16px; padding: 6px 14px; border-radius: 16px;
+  background: rgba(244,237,224,.18); border: 1px solid rgba(109,198,237,.5); color: var(--sky);
+  font: 600 12px var(--sans); letter-spacing: 1px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
