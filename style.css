@@ -14,6 +14,7 @@
   --gallery-mt: 48px;  /* 이름 ~ 사진 */
   --photo-w: 337px;    /* 사진 폭 (4:5) */
   --location-py: 60px; /* 사진 ~ 예식장, 주소 ~ 날짜 줄 */
+  --photos-pb: 80px;   /* 갤러리 아래 */
   --greeting-py: 80px;
   --directions-py: 16px;
   --account-py: 20px;
@@ -33,7 +34,7 @@ h2 { font: 700 17px/1.5 var(--serif); letter-spacing: 3.4px; }
 .cover {
   --pfit: calc(100svh - 264px); /* 264 = 이름·글자 등 줄지 않는 높이. 사진 크기 기준 */
   --fit: var(--pfit);           /* 여백 기준 */
-  position: relative; padding: min(var(--cover-py), calc(var(--fit) * .098)) 0 max(60px, min(var(--cover-py), calc(var(--fit) * .098)));
+  position: relative; padding: min(var(--cover-py), calc(var(--fit) * .06)) 0;
   background: url(assets/cover-grunge.jpg) center / cover;
 }
 html[lang=en] .cover { --fit: calc(var(--pfit) * .8); } /* 영어 주소가 2줄이라 사진은 그대로, 여백만 80% */
@@ -43,7 +44,7 @@ html[lang=en] .cover { --fit: calc(var(--pfit) * .8); } /* 영어 주소가 2줄
 .cover .lines > p { height: 32px; line-height: 31px; padding-left: 6.5px; border-bottom: 1px solid; font: 700 13px/31px var(--serif); letter-spacing: 1.6px; }
 
 /* 예식장 */
-.location { --py: min(var(--location-py), calc(var(--fit) * .067)); padding: var(--py) var(--cover-x) var(--py) 0; margin-left: var(--cover-x); }
+.location { --py: min(var(--location-py), calc(var(--fit) * .04)); padding: var(--py) var(--cover-x) var(--py) 0; margin-left: var(--cover-x); }
 .location h2 { margin-bottom: 15px; }
 .location .addr { font: 14px/1.6 var(--serif); letter-spacing: .13px; }
 
@@ -51,11 +52,15 @@ html[lang=en] .cover { --fit: calc(var(--pfit) * .8); } /* 영어 주소가 2줄
 .greeting, .closing > p { padding: var(--greeting-py) 55px var(--greeting-py) 41px; }
 .greeting p, .closing > p { text-align: right; font: 14px/2.15 var(--serif); }
 
-/* 커버 사진: 한 번에 한 장, 가로로 넘김 + 아래 점 */
-.photos {
-  width: min(var(--photo-w), calc(var(--pfit) * .472), calc(100% - 2 * var(--cover-x)));
-  margin: min(var(--gallery-mt), calc(var(--fit) * .054)) 0 min(23px, calc(var(--fit) * .026)) var(--cover-x);
+/* 커버 사진 (한 장) */
+.cover .photo {
+  display: block; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  width: min(var(--photo-w), calc(var(--pfit) * .62), calc(100% - 2 * var(--cover-x)));
+  margin: min(var(--gallery-mt), calc(var(--fit) * .03)) 0 min(23px, calc(var(--fit) * .026)) var(--cover-x);
 }
+
+/* 갤러리: 인사말 아래, 한 번에 한 장 가로로 넘김 + 아래 점 */
+.photos { padding: 0 var(--cover-x) var(--photos-pb); }
 .dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); opacity: .35; transition: opacity .2s; }
 .dots i.on { opacity: 1; }
@@ -110,9 +115,10 @@ details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 }
 #toast.on { opacity: 1; }
 
-/* 언어 전환: 커버 우측 하단 반투명 버튼 */
+/* 언어 전환: 커버 우측 상단 반투명 버튼 */
 .lang {
-  position: absolute; right: 16px; bottom: 16px; padding: 6px 14px; border-radius: 16px;
-  background: rgba(244,237,224,.18); border: 1px solid rgba(109,198,237,.5); color: var(--sky);
+  position: absolute; right: 16px; top: calc(min(var(--cover-py), calc(var(--fit) * .06)) + 7px); padding: 6px 14px; /* 버튼 위 = 신랑 이름 글자 맨 위 */ border-radius: 16px;
+  background: rgba(244,237,224,.18); color: rgba(109,198,237,.8);
   font: 600 12px var(--sans); letter-spacing: 1px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
+html[lang=en] .lang { top: calc(min(var(--cover-py), calc(var(--fit) * .06)) + 11px); } /* 영문 이름은 글자 윗선이 4px 낮음 */

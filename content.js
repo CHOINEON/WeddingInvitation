@@ -5,8 +5,8 @@
 window.CONTENT = {
   ko: {
     // 화면에 나오는 섹션 순서. 순서를 바꾸거나 항목을 지우면 그대로 반영됩니다.
-    // 사진(gallery)과 예식장은 커버 안에, 계좌는 마음 전하실 곳(closing) 안에 들어가 있어 여기엔 없습니다.
-    sections: ['cover', 'greeting', 'directions', 'closing'],
+    // 예식장은 커버 안에, 계좌는 마음 전하실 곳(closing) 안에 들어가 있어 여기엔 없습니다.
+    sections: ['cover', 'greeting', 'gallery', 'directions', 'closing'],
 
     // 커버
     groom: '황현',
@@ -24,8 +24,11 @@ window.CONTENT = {
       body: '모든 계절을 함께 지나며\n서로의 사계절이 되겠습니다.',
     },
 
-    // 커버 사진: 가로로 한 장씩 넘어갑니다. 첫 장이 처음 보이는 사진. 순서대로 표시, 추가/삭제하면 그대로 반영
-    gallery: ['assets/photo3.jpg', 'assets/photo2.jpg', 'assets/photo1.jpg'], // 스튜디오, 컬러, 흑백
+    // 커버 사진 (한 장 고정)
+    photo: 'assets/photo3.jpg', // 스튜디오
+
+    // 갤러리: 인사말 아래, 가로로 한 장씩 넘어갑니다. 순서대로 표시, 추가/삭제하면 그대로 반영
+    gallery: ['assets/photo2.jpg', 'assets/photo1.jpg', 'assets/photo3.jpg'], // 컬러, 흑백, 스튜디오
 
     // 오시는 길: 항목을 추가/삭제하면 그대로 반영
     directions: {

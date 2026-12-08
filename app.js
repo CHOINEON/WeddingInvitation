@@ -22,7 +22,7 @@ const render = {
       <h1 class="name">${C.groom}</h1>
       <img class="and" src="assets/and.svg" alt="and" width="28" height="14">
       <h1 class="name">${C.bride}</h1>
-      ${render.gallery()}
+      <img class="photo" src="${C.photo}" alt="" width="640" height="800">
       ${render.location()}
       <div class="lines"><p>${C.date}</p></div>
       <button class="lang" id="lang">${C.ui.lang}</button>
@@ -40,12 +40,12 @@ const render = {
     </section>`,
 
   gallery: () => `
-    <div class="photos">
-      <section class="gallery">
-        ${C.gallery.map((src, i) => `<img src="${src}" alt=""${i ? ' loading="lazy"' : ''} width="640" height="960">`).join('')}
-      </section>
+    <section class="photos">
+      <div class="gallery">
+        ${C.gallery.map((src, i) => `<img src="${src}" alt="" loading="lazy" width="640" height="800">`).join('')}
+      </div>
       <div class="dots">${C.gallery.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
-    </div>`,
+    </section>`,
 
   directions: () => `
     <details class="directions" open>
