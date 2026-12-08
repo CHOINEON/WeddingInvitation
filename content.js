@@ -25,7 +25,7 @@ window.CONTENT = {
     },
 
     // 커버 사진 (한 장 고정)
-    photo: 'assets/photo3.jpg', // 스튜디오
+    photo: 'assets/cover.jpg', // 스튜디오 (커버용 3:4, 발끝까지 보이게 자름)
 
     // 갤러리: 인사말 아래, 가로로 한 장씩 넘어갑니다. 순서대로 표시, 추가/삭제하면 그대로 반영
     gallery: ['assets/photo2.jpg', 'assets/photo1.jpg', 'assets/photo3.jpg'], // 컬러, 흑백, 스튜디오

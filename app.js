@@ -22,7 +22,7 @@ const render = {
       <h1 class="name">${C.groom}</h1>
       <img class="and" src="assets/and.svg" alt="and" width="28" height="14">
       <h1 class="name">${C.bride}</h1>
-      <img class="photo" src="${C.photo}" alt="" width="640" height="800">
+      <img class="photo" src="${C.photo}" alt="" width="768" height="1024">
       ${render.location()}
       <div class="lines"><p>${C.date}</p></div>
       <button class="lang" id="lang">${C.ui.lang}</button>
