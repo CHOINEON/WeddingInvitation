@@ -41,7 +41,7 @@ const render = {
   gallery: () => `
     <section class="photos">
       <div class="gallery">
-        ${C.gallery.map((src, i) => `<img src="${src}" alt="" loading="lazy" width="1080" height="1350">`).join('')}
+        ${C.gallery.map((src, i) => `<img src="${src}" alt="" loading="lazy">`).join('')}
       </div>
       <div class="dots">${C.gallery.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
     </section>`,

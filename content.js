@@ -28,7 +28,7 @@ window.CONTENT = {
     photo: 'assets/cover.jpg', // 스튜디오 (커버용, 원본 아래쪽 끝까지 써서 발밑 여백 확보)
 
     // 갤러리: 인사말 아래, 가로로 한 장씩 넘어갑니다. 순서대로 표시, 추가/삭제하면 그대로 반영
-    gallery: ['assets/photo2.jpg', 'assets/photo1.jpg', 'assets/photo3.jpg'], // 컬러, 흑백, 스튜디오
+    gallery: ['assets/photo2.jpg', 'assets/photo1.jpg', 'assets/cover.jpg'], // 컬러, 흑백, 스튜디오(커버와 같은 사진). 사진은 자르지 않고 원본 비율 그대로
 
     // 오시는 길: 항목을 추가/삭제하면 그대로 반영
     directions: {

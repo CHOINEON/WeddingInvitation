@@ -67,7 +67,7 @@ h2 { font: 700 17px/1.5 var(--serif); letter-spacing: 3.4px; }
   scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .gallery::-webkit-scrollbar { display: none; }
-.gallery img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; }
+.gallery img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 1080 / 1653; object-fit: contain; /* 원본 전체가 보이게 (안 자름). 칸 비율 = 가장 세로로 긴 흑백 사진 */ scroll-snap-align: start; scroll-snap-stop: always; }
 
 /* 하늘색 접기 헤더: 오시는 길, 마음 전하실 곳 */
 summary {
