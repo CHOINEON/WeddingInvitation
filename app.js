@@ -74,6 +74,12 @@ const draw = () => {
     document.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', i === j));
   };
 };
+// 첫 화면 높이를 한 번만 재서 고정 (스크롤로 주소창이 줄어도 사진 크기 안 바뀜). 화면 회전 때만 다시 잼
+const setVh = () => document.documentElement.style.setProperty('--vh', innerHeight + 'px');
+setVh();
+let lastW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; setVh(); } });
+
 draw();
 
 // 클립보드 복사 (실패하면 textarea + execCommand 로 한 번 더)

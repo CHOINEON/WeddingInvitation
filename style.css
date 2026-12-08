@@ -32,7 +32,7 @@ h2 { font: 700 17px/1.5 var(--serif); letter-spacing: 3.4px; }
 
 /* 커버 */
 .cover {
-  --pfit: calc(100svh - 264px); /* 264 = 이름·글자 등 줄지 않는 높이. 사진 크기 기준 */
+  --pfit: calc(var(--vh, 100svh) - 264px); /* 264 = 이름·글자 등 줄지 않는 높이. 사진 크기 기준 */
   --fit: var(--pfit);           /* 여백 기준 */
   position: relative; padding: min(var(--cover-py), calc(var(--fit) * .06)) 0;
   background: url(assets/cover-grunge.jpg) center / cover;
